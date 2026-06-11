@@ -1,0 +1,198 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --background: 168 30% 96%;
+        --foreground: 170 25% 12%;
+
+        --card: 160 25% 99%;
+        --card-foreground: 170 25% 12%;
+
+        --primary: 168 65% 32%;
+        --primary-foreground: 0 0% 100%;
+
+        --secondary: 150 30% 88%;
+        --secondary-foreground: 170 25% 20%;
+
+        --muted: 150 25% 88%;
+        --muted-foreground: 170 12% 40%;
+
+        --accent: 145 50% 40%;
+        --accent-foreground: 0 0% 100%;
+
+        --border: 150 25% 78%;
+        --input: 150 25% 78%;
+        --ring: 168 65% 32%;
+
+        --gradient-primary: linear-gradient(135deg, hsl(168 65% 32%), hsl(145 55% 42%));
+        --gradient-secondary: linear-gradient(135deg, hsl(145 50% 40%), hsl(160 50% 45%));
+    }
+
+    .dark {
+        --background: 170 30% 5%;
+        --foreground: 0 0% 95%;
+
+        --card: 170 25% 8%;
+        --card-foreground: 0 0% 95%;
+
+        --primary: 168 80% 55%;
+        --primary-foreground: 170 30% 5%;
+
+        --secondary: 170 20% 14%;
+        --secondary-foreground: 0 0% 90%;
+
+        --muted: 170 20% 10%;
+        --muted-foreground: 160 15% 70%;
+
+        --accent: 145 60% 50%;
+        --accent-foreground: 0 0% 100%;
+
+        --border: 170 25% 16%;
+        --input: 170 25% 16%;
+        --ring: 168 80% 55%;
+
+        --gradient-cyber: linear-gradient(135deg, hsl(168 80% 55% / 0.8), hsl(145 60% 50% / 0.6));
+        --gradient-space: radial-gradient(ellipse at center, hsl(170 30% 8%), hsl(170 30% 5%));
+    }
+
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply text-foreground;
+        background: linear-gradient(160deg,
+          hsl(168 40% 92%),
+          hsl(150 35% 88%),
+          hsl(160 30% 93%)
+        );
+    }
+    
+    .dark body {
+        background: radial-gradient(ellipse at top,
+          hsl(170 30% 8%),
+          hsl(170 30% 5%)
+        ),
+        linear-gradient(135deg,
+          hsl(168 80% 55% / 0.04),
+          hsl(145 60% 50% / 0.03)
+        );
+    }
+}
+
+@layer utilities {
+  /* Light Mode - Clean Sci-Fi */
+    .glass {
+        background: linear-gradient(135deg,
+            hsl(160 30% 98% / 0.85),
+            hsl(150 35% 92% / 0.75)
+        );
+        backdrop-filter: blur(14px);
+        border: 1px solid hsl(150 30% 65% / 0.5);
+        box-shadow:
+            0 4px 16px hsl(168 40% 40% / 0.12),
+            0 1px 4px hsl(168 40% 40% / 0.08),
+            inset 0 1px 0 hsl(0 0% 100% / 0.6);
+    }
+
+    .sci-fi-glow {
+        box-shadow: 
+        0 0 20px hsl(168 65% 32% / 0.25),
+        inset 0 1px 0 hsl(0 0% 100% / 0.4);
+    }
+
+    .dark .glass {
+        background: linear-gradient(135deg,
+            hsl(170 25% 10% / 0.8),
+            hsl(168 80% 55% / 0.07),
+            hsl(145 60% 50% / 0.05)
+        );
+        backdrop-filter: blur(20px) saturate(180%);
+        border: 1px solid;
+        border-image: linear-gradient(135deg, 
+            hsla(168, 80%, 55%, 0.5), 
+            hsla(145, 60%, 50%, 0.3)
+        ) 1;
+    }
+
+    .dark .neon {
+        box-shadow:
+        0 0 20px hsl(168 80% 55% / 0.7),
+        0 0 40px hsl(168 80% 55% / 0.3),
+        0 0 80px hsl(145 60% 50% / 0.2);
+    }
+
+    .dark .cyber-glow {
+        box-shadow:
+        0 0 30px hsl(145 60% 50% / 0.6),
+        0 0 60px hsl(168 80% 55% / 0.4);
+    }
+
+    .dark .space-bg {
+        background: radial-gradient(ellipse at center,
+            hsl(170 30% 8% / 0.9),
+            hsl(170 30% 5%)
+        );
+    }
+
+    .gradient-text {
+        background: linear-gradient(135deg,
+            hsl(168 65% 28%),
+            hsl(145 60% 36%)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .dark .gradient-text {
+        background: linear-gradient(135deg, 
+            hsl(168 80% 55%), 
+            hsl(145 60% 50%)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .btn-gradient {
+        background: var(--gradient-primary);
+        border: none;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn-gradient::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, 
+            hsl(170 60% 38% / 0.8), 
+            hsl(145 50% 48% / 0.8)
+        );
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .btn-gradient:hover::before {
+        opacity: 0.5;
+    }
+
+    .dark .btn-gradient {
+        background: linear-gradient(135deg,
+            hsl(168 80% 55%),
+            hsl(145 60% 50%)
+        );
+        box-shadow: 0 0 20px hsl(168 80% 55% / 0.4);
+    }
+
+    .dark .btn-gradient:hover {
+        box-shadow: 
+        0 0 30px hsl(168 80% 55% / 0.6),
+        0 0 60px hsl(145 60% 50% / 0.3);
+    }
+}
